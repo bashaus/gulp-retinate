@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import Retinate from "..";
+import Retinate from "../src";
 
 describe("retinate#_parseInputStem", () => {
   describe("options.inputFlags", () => {

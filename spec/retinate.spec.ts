@@ -6,7 +6,7 @@ import gulp from "gulp";
 import looksSame from "looks-same";
 import { describe, expect, it } from "vitest";
 
-import Retinate from "..";
+import Retinate from "../src";
 
 const TESTCASE_DIR = path.join(__dirname, "testcases");
 const EXPECTED_DIR = path.join(__dirname, "expected");

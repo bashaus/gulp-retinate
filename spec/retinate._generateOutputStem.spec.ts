@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import Retinate from "..";
+import Retinate from "../src";
 
 describe("retinate#_generateOutputStem", () => {
   describe("options.outputFlags", () => {
@@ -9,19 +9,19 @@ describe("retinate#_generateOutputStem", () => {
     });
 
     it("generates output filename", () => {
-      expect(retinate._generateOutputStem("image", "1")).toEqual("image-1x");
-      expect(retinate._generateOutputStem("image", "2")).toEqual("image-2x");
-      expect(retinate._generateOutputStem("image", "4")).toEqual("image-4x");
+      expect(retinate._generateOutputStem("image", 1)).toEqual("image-1x");
+      expect(retinate._generateOutputStem("image", 2)).toEqual("image-2x");
+      expect(retinate._generateOutputStem("image", 4)).toEqual("image-4x");
     });
   });
 
-  describe('options.outputPlace = "endsWidth"', () => {
-    const retinate = Retinate({ outputPlace: "endsWith" });
+  describe('options.outputPlace = "append"', () => {
+    const retinate = Retinate({ outputPlace: "append" });
 
     it("generates output filename", () => {
-      expect(retinate._generateOutputStem("image", "1")).toEqual("image");
-      expect(retinate._generateOutputStem("image", "2")).toEqual("image@2x");
-      expect(retinate._generateOutputStem("image", "4")).toEqual("image@4x");
+      expect(retinate._generateOutputStem("image", 1)).toEqual("image");
+      expect(retinate._generateOutputStem("image", 2)).toEqual("image@2x");
+      expect(retinate._generateOutputStem("image", 4)).toEqual("image@4x");
     });
   });
 
@@ -29,9 +29,9 @@ describe("retinate#_generateOutputStem", () => {
     const retinate = Retinate({ outputPlace: "prepend" });
 
     it("generates output filename", () => {
-      expect(retinate._generateOutputStem("image", "1")).toEqual("image");
-      expect(retinate._generateOutputStem("image", "2")).toEqual("@2ximage");
-      expect(retinate._generateOutputStem("image", "4")).toEqual("@4ximage");
+      expect(retinate._generateOutputStem("image", 1)).toEqual("image");
+      expect(retinate._generateOutputStem("image", 2)).toEqual("@2ximage");
+      expect(retinate._generateOutputStem("image", 4)).toEqual("@4ximage");
     });
   });
 
@@ -42,9 +42,9 @@ describe("retinate#_generateOutputStem", () => {
     });
 
     it("generates output filename", () => {
-      expect(retinate._generateOutputStem("image", "1")).toEqual("image");
-      expect(retinate._generateOutputStem("image", "2")).toEqual("2x-image");
-      expect(retinate._generateOutputStem("image", "4")).toEqual("4x-image");
+      expect(retinate._generateOutputStem("image", 1)).toEqual("image");
+      expect(retinate._generateOutputStem("image", 2)).toEqual("2x-image");
+      expect(retinate._generateOutputStem("image", 4)).toEqual("4x-image");
     });
   });
 });

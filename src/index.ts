@@ -53,7 +53,12 @@ class RetinateTransform extends Transform {
       await this._process(chunk);
       callback();
     } catch (err) {
-      callback(new PluginError(PLUGIN_NAME, err));
+      callback(
+        new PluginError(
+          PLUGIN_NAME,
+          err instanceof Error ? err : new Error("Unknown error"),
+        ),
+      );
     }
   }
 
@@ -64,7 +69,6 @@ class RetinateTransform extends Transform {
       return;
     }
 
-    // Get the dimensions using sharp metadata instead of image-size
     const metadata = await sharp(chunk.contents).metadata();
 
     if (!metadata.width || !metadata.height) {
@@ -130,13 +134,14 @@ class RetinateTransform extends Transform {
     }
 
     switch (this.options.inputPlace) {
-      case "startsWith":
+      case "startsWith": {
         return [
           filestem.substring(this.options.inputFlags[Number(scale)].length),
           scale,
         ];
+      }
 
-      case "endsWith":
+      case "endsWith": {
         return [
           filestem.substring(
             0,
@@ -144,6 +149,7 @@ class RetinateTransform extends Transform {
           ),
           scale,
         ];
+      }
     }
   }
 

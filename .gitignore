@@ -1,4 +1,7 @@
 .DS_Store
-/coverage/
-/node_modules/
-/spec/actual/
+
+coverage/
+dist/
+node_modules/
+spec/testcases/*/actual/
+test-results/

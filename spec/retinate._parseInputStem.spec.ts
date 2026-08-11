@@ -1,5 +1,6 @@
-const expect = require("expect");
-const Retinate = require("..");
+import { describe, expect, it } from "vitest";
+
+import Retinate from "..";
 
 describe("retinate#_parseInputStem", () => {
   describe("options.inputFlags", () => {

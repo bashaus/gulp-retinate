@@ -33,7 +33,7 @@ expect.extend({
 });
 
 declare module "vitest" {
-  interface Assertion<T = Buffer<ArrayBuffer>> {
+  interface Assertion<T = any> {
     toLookTheSameAs(expected: Input, options?: LooksSameOptions): T;
   }
 }

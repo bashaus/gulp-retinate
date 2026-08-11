@@ -63,21 +63,19 @@ class RetinateTransform extends Transform {
   }
 
   async _process(chunk: Vinyl) {
-    const [name, srcScale] = this._parseInputStem(chunk.stem);
+    const [name, srcScale] = this._parseInputStem(chunk.stem ?? "");
 
     if (!srcScale) {
       return;
     }
 
-    const metadata = await sharp(chunk.contents).metadata();
+    const contents = chunk.contents as Buffer;
+    const metadata = await sharp(contents).metadata();
 
-    if (!metadata.width || !metadata.height) {
-      this.emit(
-        "error",
-        new PluginError(
-          PLUGIN_NAME,
-          `Could not read image dimensions for ${chunk.relative}`,
-        ),
+    if (metadata.width == null || metadata.height == null) {
+      throw new PluginError(
+        PLUGIN_NAME,
+        `Could not read image dimensions for ${chunk.relative}`,
       );
     }
 
@@ -89,7 +87,7 @@ class RetinateTransform extends Transform {
       this._generateSizes(srcScale).map((target) => {
         const ratio = Number(target) / Number(srcScale);
 
-        return sharp(chunk.contents)
+        return sharp(contents)
           .resize(
             Math[this.options.rounding](srcWidth * ratio),
             Math[this.options.rounding](srcHeight * ratio),
@@ -116,15 +114,17 @@ class RetinateTransform extends Transform {
     callback();
   }
 
-  _generateSizes(srcScale) {
+  _generateSizes(srcScale: number | string): Array<string> {
+    const srcScaleText = String(srcScale);
+
     return Object.keys(this.options.outputFlags)
-      .filter((target) => target != srcScale)
+      .filter((target) => target !== srcScaleText)
       .filter((target) =>
-        this.options.scaleUp ? true : Number(target) < Number(srcScale),
+        this.options.scaleUp ? true : Number(target) < Number(srcScaleText),
       );
   }
 
-  _parseInputStem(filestem: string) {
+  _parseInputStem(filestem: string): [string, string | null] {
     const scale = Object.keys(this.options.inputFlags).find((key) =>
       filestem[this.options.inputPlace](this.options.inputFlags[Number(key)]),
     );

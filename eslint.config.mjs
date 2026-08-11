@@ -5,7 +5,6 @@ import { defineConfig } from "eslint/config";
 import prettierPlugin from "eslint-plugin-prettier/recommended";
 import promisePlugin from "eslint-plugin-promise";
 import simpleImportSortPlugin from "eslint-plugin-simple-import-sort";
-import sonarjsPlugin from "eslint-plugin-sonarjs";
 import tseslint from "typescript-eslint";
 
 const flatCompat = new FlatCompat();
@@ -62,9 +61,6 @@ export default defineConfig(
       "import/no-duplicates": "error",
     },
   },
-
-  /* eslint-plugin-sonarjs */
-  sonarjsPlugin.configs.recommended,
 
   /* eslint-plugin-prettier */
   prettierPlugin,

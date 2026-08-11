@@ -136,7 +136,7 @@ The output resolutions depend on the value of `outputFlags`.
 
 [url:gulp]: https://github.com/gulpjs/gulp
 [url:sharp]: http://sharp.dimens.io/en/stable/
-[img:build-status]: https://travis-ci.org/bashaus/gulp-retinate.svg
-[url:build-status]: https://travis-ci.org/bashaus/gulp-retinate
+[img:build-status]: https://github.com/bashaus/gulp-retinate/actions/workflows/pre-commit.yaml/badge.svg
+[url:build-status]: https://github.com/bashaus/gulp-retinate/actions/workflows/pre-commit.yaml
 [img:npm]: https://img.shields.io/npm/v/gulp-retinate.svg
 [url:npm]: https://www.npmjs.com/package/gulp-retinate

@@ -2,19 +2,6 @@
   "name": "gulp-retinate",
   "version": "1.0.0",
   "description": "Automated retina down-scaling from @2x and @4x",
-  "main": "src/index.js",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/bashaus/gulp-retinate"
-  },
-  "engines": {
-    "node": ">=0.10.0"
-  },
-  "scripts": {
-    "lint": "node_modules/.bin/eslint src/**/*.js spec/**/*.spec.js",
-    "pretest": "npm run lint",
-    "test": "istanbul cover node_modules/jasmine/bin/jasmine.js"
-  },
   "keywords": [
     "retina",
     "retinate",
@@ -23,12 +10,15 @@
     "image",
     "gulpplugin"
   ],
-  "author": "Matti Dupre <matti@threebeluga.com>",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/bashaus/gulp-retinate/issues"
-  },
   "homepage": "https://github.com/bashaus/gulp-retinate",
+  "repository": "github:bashaus/gulp-retinate",
+  "license": "MIT",
+  "author": "Bashkim Isai <me@bashkim.com>",
+  "main": "src/index.js",
+  "scripts": {
+    "prepare": "pre-commit install || true",
+    "test": "jasmine"
+  },
   "dependencies": {
     "extend": "^3.0.1",
     "glob": "^7.1.2",
@@ -38,11 +28,31 @@
     "vinyl": "^2.1.0"
   },
   "devDependencies": {
-    "eslint": "^4.19.1",
+    "@eslint/compat": "^1.3.2",
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-mui-path-imports": "^0.0.15",
+    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-promise": "^7.2.1",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-simple-import-sort": "^12.1.1",
+    "eslint-plugin-sonarjs": "^4.0.2",
+    "eslint-plugin-storybook": "10.4.0",
     "expect": "^23.0.1",
     "gulp": "^4.0.0",
     "istanbul": "^0.4.5",
     "jasmine": "^3.1.0",
-    "looks-same": "^3.3.0"
+    "looks-same": "^3.3.0",
+    "prettier": "3.9.6",
+    "prettier-plugin-packagejson": "^3.0.2",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.58.1"
+  },
+  "engines": {
+    "node": ">=0.10.0"
   }
 }

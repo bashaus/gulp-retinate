@@ -3,17 +3,19 @@
 [![npm version][img:npm]][url:npm]
 [![build status][img:build-status]][url:build-status]
 
-> [Gulp][url:gulp] plugin to automate scaling of images to target lower
-> resolution or non-retina screens.
+> Effortlessly scale and optimize images for retina and non-retina screens with this powerful [Gulp][url:gulp] plugin.
 
-This project is based on
-[gulp-retinize](https://github.com/mattidupre/gulp-retinize). Main changes
-include the use of the [Sharp][url:sharp] image library instead of
-[GM](https://github.com/aheckmann/gm) to resize images, reducing dependencies.
+Automate the generation of multiple image resolutions (1x, 2x, 4x) for responsive web design, eliminating manual image duplication and ensuring pixel-perfect rendering across all devices.
 
-Also see: [posthtml-retinate](https://github.com/bashaus/posthtml-retinate)
+## Why gulp-retinate?
 
-&nbsp;
+- **Lightning-fast** — Built on [Sharp][url:sharp] for superior performance
+- **Lightweight** — Fewer dependencies than alternatives like [GraphicsMagick][url:gm]
+- **Developer-friendly** — Simple configuration with sensible defaults
+- **Flexible** — Customize flags, placement, and scaling behavior
+- **Production-ready** — Battle-tested with comprehensive test coverage
+
+> **Related Projects:** [posthtml-retinate][url:posthtml-retinate] — HTML processing for retina images
 
 ## Installation
 
@@ -21,16 +23,34 @@ Also see: [posthtml-retinate](https://github.com/bashaus/posthtml-retinate)
 npm install gulp gulp-retinate
 ```
 
-&nbsp;
+## Quick Start
 
-## Usage
+Create a simple Gulp task to transform your images:
 
 ```javascript
 const gulp = require("gulp");
 const retinate = require("gulp-retinate");
 
-/* Default options */
-const OPTIONS = {
+gulp.task("images", function () {
+  return gulp
+    .src("./src/**/*.{png,jpg,jpeg}")
+    .pipe(retinate())
+    .on("error", (e) => console.log(e.message))
+    .pipe(gulp.dest("./dest/"));
+});
+```
+
+**That's it!** Your `image@2x.png` becomes `image@2x.png` and `image.png` in the output.
+
+## Usage with Custom Options
+
+For advanced image handling, configure the plugin to match your workflow:
+
+```javascript
+const gulp = require("gulp");
+const retinate = require("gulp-retinate");
+
+const retinateOptions = {
   inputFlags: { 1: "@1x", 2: "@2x", 4: "@4x" },
   inputPlace: "endsWith",
   outputFlags: { 1: "", 2: "@2x", 4: "@4x" },
@@ -39,104 +59,162 @@ const OPTIONS = {
   scaleUp: false,
 };
 
-gulp.task("default", function () {
+gulp.task("images", function () {
   return gulp
     .src("./src/**/*.{png,jpg,jpeg}")
-    .pipe(retinate(OPTIONS))
+    .pipe(retinate(retinateOptions))
     .on("error", (e) => console.log(e.message))
     .pipe(gulp.dest("./dest/"));
 });
 ```
 
-&nbsp;
+## Configuration
 
-## Options
+All options are optional and come with sensible defaults. Customize them to match your image naming conventions.
 
-### inputFlags
+### `inputFlags`
 
-The flags the plugin will use to detect which source images should be resized.
-Key is output resolution, value is flag.
+Specifies how to identify different resolution versions in your source files.
 
-- Since: `1.0.0`
-- Property is `Optional`
-- Default value is: `{ 1: '@1x', 2: '@2x', 4: '@4x' }`
-- Validation rules:
-  - Must be a hash `Object`
+| Property    | Details                            |
+| ----------- | ---------------------------------- |
+| **Type**    | `Object<number, string>`           |
+| **Default** | `{ 1: '@1x', 2: '@2x', 4: '@4x' }` |
+| **Since**   | `1.0.0`                            |
+| **Example** | `{ 1: '', 2: '@2x', 4: '@4x' }`    |
 
-&nbsp;
+The key is the output resolution (1, 2, or 4), and the value is the flag to detect in source filenames. For example, `image@2x.png` or `image-2x.png`.
 
-### inputPlace
+### `inputPlace`
 
-Whether to look for the flags at the beginning of the source image filename:
+Determines where the input flag appears in your source filenames.
 
-- Since: `1.0.0`
-- Property is `Optional`
-- Default value is: `endsWith`
-- Validation rules:
-  - Must be either `startsWith` (e.g.: `@2ximage`) or `endsWith` (e.g.: `image@2x`)
+| Property    | Details                        |
+| ----------- | ------------------------------ |
+| **Type**    | `string`                       |
+| **Default** | `'endsWith'`                   |
+| **Options** | `'startsWith'` \| `'endsWith'` |
+| **Since**   | `1.0.0`                        |
 
-&nbsp;
+**Examples:**
 
-### outputFlags
+- `'endsWith'`: `image@2x.png` ✓
+- `'startsWith'`: `@2x-image.png` ✓
 
-The flags the plugin will append (or prepend) to the destination image files.
-Key is output resolution, value is flag.
+### `outputFlags`
 
-- Since: `1.0.0`
-- Property is `Optional`
-- Default value is: `{ 1: '', 2: '@2x', 4: '@4x' }`
-- Validation rules:
-  - Must be a hash `Object`
+Specifies the flags to add to destination filenames after scaling.
 
-&nbsp;
+| Property    | Details                         |
+| ----------- | ------------------------------- |
+| **Type**    | `Object<number, string>`        |
+| **Default** | `{ 1: '', 2: '@2x', 4: '@4x' }` |
+| **Since**   | `1.0.0`                         |
 
-### outputPlace
+Similar to `inputFlags`. The key is the target resolution, and the value is what gets added to the output filename.
 
-Whether to output the flags at the beginning of the destination image filename:
+### `outputPlace`
 
-- Since: `1.0.0`
-- Property is `Optional`
-- Default value is: `append`
-- Validation rules:
-  - Must be either `prepend` (e.g.: `@2ximage`) or `append` (e.g.: `image@2x`)
+Determines where the output flag appears in destination filenames.
 
-&nbsp;
+| Property    | Details                   |
+| ----------- | ------------------------- |
+| **Type**    | `string`                  |
+| **Default** | `'append'`                |
+| **Options** | `'prepend'` \| `'append'` |
+| **Since**   | `1.0.0`                   |
 
-### rounding
+**Examples:**
 
-Math function to round partial resolutions up (`ceil`) or down (`floor`).
-For example, an @2x source image with dimensions of `35x35` will be scaled
-to `18x18` by default.
+- `'append'`: `image@2x.png` ✓
+- `'prepend'`: `@2x-image.png` ✓
 
-- Since: `1.0.0`
-- Property is `Optional`
-- Default value is: `ceil`
-- Validation rules:
-  - Must be either `ceil` (to round up) or `floor` (to round down)
+### `rounding`
 
-&nbsp;
+Controls how fractional pixel dimensions are handled during scaling.
 
-### scaleUp
+| Property    | Details               |
+| ----------- | --------------------- |
+| **Type**    | `string`              |
+| **Default** | `'ceil'`              |
+| **Options** | `'ceil'` \| `'floor'` |
+| **Since**   | `1.0.0`               |
 
-Whether to scale images up if they are only included at a lower resolution in
-their source files.
+When scaling creates fractional dimensions, this option determines rounding behavior.
 
-If `true`, an images directory that includes only `image@2x.png` will output
-destination files `image@4x.png` (scaled up), `image@2x.png` and `image.png`.
+**Example:** A 35x35px image at @2x scaled to 1x resolution:
 
-The output resolutions depend on the value of `outputFlags`.
+- `'ceil'`: Rounds to 18x18px (✓ slightly larger, safer)
+- `'floor'`: Rounds to 17x17px (slightly smaller)
 
-- Since: `1.0.0`
-- Property is `Optional`
-- Default value is: `value`
-- Validation rules:
-  - Must be a valid `Boolean`
+### `scaleUp`
 
-&nbsp;
+Whether to generate larger resolutions when only smaller source images exist.
 
-[url:gulp]: https://github.com/gulpjs/gulp
-[url:sharp]: http://sharp.dimens.io/en/stable/
+| Property    | Details   |
+| ----------- | --------- |
+| **Type**    | `boolean` |
+| **Default** | `false`   |
+| **Since**   | `1.0.0`   |
+
+If you only have `image@1x.png`, enabling this will generate `image@2x.png` and `image@4x.png` (upscaled).
+
+**Example:** With `scaleUp: true`, a single `image@1x.png` produces:
+
+```
+image@1x.png (original)
+image@2x.png (upscaled 2x)
+image@4x.png (upscaled 4x)
+```
+
+## Examples
+
+### Default Configuration
+
+Source file: `hero@2x.png` (800x600px)
+
+```javascript
+gulp
+  .src("./src/**/*.{png,jpg,jpeg}")
+  .pipe(retinate()) // Uses defaults
+  .pipe(gulp.dest("./dest/"));
+```
+
+**Output:**
+
+- `hero.png` (400x300px) — Standard resolution
+- `hero@2x.png` (800x600px) — Retina resolution
+
+### Custom Naming Convention
+
+If your sources use dashes instead of `@`:
+
+```javascript
+gulp
+  .src("./src/**/*.{png,jpg,jpeg}")
+  .pipe(
+    retinate({
+      inputFlags: { 1: "-1x", 2: "-2x", 4: "-4x" },
+      outputFlags: { 1: "", 2: "-2x", 4: "-4x" },
+    }),
+  )
+  .pipe(gulp.dest("./dest/"));
+```
+
+Source: `banner-2x.png` → Output: `banner.png`, `banner-2x.png`
+
+## Related Projects
+
+- [posthtml-retinate][url:posthtml-retinate] — Process HTML files with retina image attributes
+- [gulp-retinize][url:gulp-retinize] — Original inspiration for this project
+- [Sharp][url:sharp] — The powerful image processing library powering gulp-retinate
+
 [img:build-status]: https://github.com/bashaus/gulp-retinate/actions/workflows/pre-commit.yaml/badge.svg
-[url:build-status]: https://github.com/bashaus/gulp-retinate/actions/workflows/pre-commit.yaml
 [img:npm]: https://img.shields.io/npm/v/gulp-retinate.svg
+[url:posthtml-retinate]: https://github.com/bashaus/posthtml-retinate
+[url:build-status]: https://github.com/bashaus/gulp-retinate/actions/workflows/pre-commit.yaml
+[url:gm]: https://github.com/aheckmann/gm
+[url:gulp-retinize]: https://www.npmjs.com/package/gulp-retinize
+[url:gulp]: https://github.com/gulpjs/gulp
 [url:npm]: https://www.npmjs.com/package/gulp-retinate
+[url:sharp]: https://github.com/lovell/sharp
